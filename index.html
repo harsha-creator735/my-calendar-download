@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Calendar for Windows</title>
+<link rel="icon" href="icon.png">
+<style>
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f3efff; color: #2b2144; }
+  main { max-width: 560px; margin: 0 auto; padding: 40px 16px; text-align: center; }
+  img { width: 120px; height: 120px; }
+  h1 { margin: 10px 0 4px; }
+  p { line-height: 1.5; }
+  .card { background: #fff; border-radius: 18px; padding: 20px; margin-top: 22px; box-shadow: 0 6px 20px rgba(60, 40, 120, .12); text-align: left; }
+  .card ul { margin: 8px 0 0; padding-left: 20px; }
+  a.button { display: inline-block; background: #7e57c2; color: #fff; padding: 14px 26px; border-radius: 12px; font-size: 18px; text-decoration: none; margin-top: 8px; }
+  a.button:hover { background: #6a45b0; }
+  small { color: #6b628a; }
+  ol { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="My Calendar icon">
+  <h1>My Calendar</h1>
+  <p>A cute desktop calendar for Windows.</p>
+  <a id="download" class="button" href="#">Download for Windows</a><br>
+  <small id="version">Looking for the latest version…</small>
+
+  <div class="card">
+    <strong>What it does</strong>
+    <ul>
+      <li>Events with times, and a doodle for every day</li>
+      <li>A private journal with a password (text, pictures, videos)</li>
+      <li>Music for each day</li>
+      <li>Monthly themes and a picture for every month</li>
+      <li>Search by date, backup and restore</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>How to install</strong>
+    <ol>
+      <li>Click the download button and open the file.</li>
+      <li>If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. This appears for every app that is not code-signed.</li>
+      <li>Open <b>My Calendar</b> from the Start menu.</li>
+    </ol>
+    <small>Your events and journal stay on your own computer. The journal password cannot be reset, so remember it.</small>
+  </div>
+</main>
+<script>
+  // Works from https://<username>.github.io/<repo>/ — no names to fill in.
+  var owner = location.hostname.split(".")[0];
+  var repo = location.pathname.split("/").filter(Boolean)[0] || "my-calendar-download";
+  var link = document.getElementById("download");
+  var label = document.getElementById("version");
+  var releases = "https://github.com/" + owner + "/" + repo + "/releases/latest";
+  link.href = releases;
+  fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest")
+    .then(function (r) { return r.json(); })
+    .then(function (rel) {
+      var exe = (rel.assets || []).find(function (a) { return /\.exe$/i.test(a.name); });
+      if (exe) link.href = exe.browser_download_url;
+      label.textContent = rel.tag_name ? "Latest version: " + rel.tag_name : "";
+    })
+    .catch(function () { label.textContent = "Click the button to open the downloads page."; });
+</script>
+</body>
+</html>
